@@ -1,0 +1,13 @@
+{{- if not .is_desktop }}
+.config/niri/
+.config/waybar/
+.config/swaync/
+.config/fuzzel/
+.config/hypr/
+.config/kitty/
+.config/gtk-4.0/
+.config/environment.d/
+.config/brave-flags.conf
+.config/xdg-desktop-portal/
+.vscode/
+{{- end }}

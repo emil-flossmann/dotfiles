@@ -1,0 +1,65 @@
+setopt INTERACTIVE_COMMENTS
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+if [ ! -d "$ZINIT_HOME" ]; then
+  mkdir -p "$(dirname "$ZINIT_HOME")"
+  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+fi
+source "${ZINIT_HOME}/zinit.zsh"
+
+zinit wait lucid for \
+  atinit"zicompinit; zicdreplay" \
+    zsh-users/zsh-syntax-highlighting \
+  atload"_zsh_autosuggest_start" \
+    zsh-users/zsh-autosuggestions \
+  blockf \
+    zsh-users/zsh-completions
+
+fpath=(~/.local/share/zsh/site-functions $fpath)
+
+eval "$(starship init zsh)"
+eval "$(zoxide init zsh)"
+eval "$(atuin init zsh)"
+source <(fzf --zsh)
+
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS='--color=bg:#000000,bg+:#161a22,fg:#ffffff,fg+:#5ef1ff,hl:#5eff6c,hl+:#f1ff5e,pointer:#5ef1ff,border:#5ef1ff'
+
+function y() {
+  local tmp cwd
+  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+  command rm -f -- "$tmp"
+}
+
+function sysup() {
+  (cd / && sudo pacman -Syu && sudo sbctl verify)
+}
+
+function exegol() {
+  (cd / && sudo /usr/local/bin/exegol "$@")
+}
+
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --git --icons --group-directories-first'
+alias lt='eza --tree --level=3 --icons'
+alias cat='bat --paging=never'
+alias grep='rg'
+alias find='fd'
+alias cd='z'
+alias lg='lazygit'
+alias top='btop'
+
+export EDITOR="nvim"
+export VISUAL="code"
+export LIBVIRT_DEFAULT_URI="qemu:///system"
+export PATH="$HOME/.local/bin:$PATH"

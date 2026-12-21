@@ -1,0 +1,13 @@
+git:
+  paging:
+    colorArg: always
+    pager: delta --dark --paging=never --line-numbers --side-by-side
+gui:
+  theme:
+    activeBorderColor:
+      - "#5EF1FF"
+      - bold
+    inactiveBorderColor:
+      - "#2A2E37"
+    selectedLineBgColor:
+      - "#161A22"

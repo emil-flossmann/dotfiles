@@ -1,0 +1,21 @@
+add_newline = false
+command_timeout = 500
+
+[character]
+success_symbol = "[❯](bold #5EFF6C)"
+error_symbol = "[❯](bold #FF6E5E)"
+
+[directory]
+style = "bold #5EF1FF"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+style = "bold #BD5EFF"
+
+[git_status]
+style = "bold #F1FF5E"
+
+[cmd_duration]
+min_time = 2000
+style = "bold #FF6E5E"
