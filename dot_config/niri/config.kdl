@@ -83,10 +83,7 @@ cursor {
 screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d_%H-%M-%S.png"
 
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-at-startup "waybar"
-spawn-at-startup "swaync"
 spawn-at-startup "hypridle"
-spawn-at-startup "swaybg" "-c" "#000000"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
@@ -105,8 +102,7 @@ window-rule {
 
 layer-rule {
     match namespace="^launcher$"
-    match namespace="^swaync-control-center$"
-    match namespace="^swaync-notification-window$"
+    match namespace="^noctalia"
     background-effect {
         blur true
         xray false
@@ -122,9 +118,12 @@ window-rule {
 
 binds {
     Mod+Return { spawn "kitty"; }
-    Mod+Space  { spawn "fuzzel"; }
+    Mod+Space  { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+    Mod+D      { spawn "fuzzel"; }
     Mod+V      { spawn "sh" "-c" "cliphist list | fuzzel --dmenu -p 'Clipboard ❯ ' | cliphist decode | wl-copy"; }
-    Mod+N      { spawn "swaync-client" "-t" "-sw"; }
+    Mod+N      { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "controlCenter" "toggle"; }
+    Mod+W      { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "wallpaper" "toggle"; }
+    Mod+X      { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "toggle"; }
     Mod+Escape { spawn "hyprlock"; }
     Mod+Q      { close-window; }
     Mod+O      { toggle-overview; }
