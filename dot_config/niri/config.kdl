@@ -102,7 +102,6 @@ window-rule {
 
 layer-rule {
     match namespace="^launcher$"
-    match namespace="^noctalia"
     background-effect {
         blur true
         xray false
@@ -174,3 +173,7 @@ binds {
 }
 
 include "colors.kdl"
+
+environment {
+    QT_QPA_PLATFORM "wayland"
+}
