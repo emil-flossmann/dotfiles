@@ -173,3 +173,5 @@ binds {
     XF86MonBrightnessUp   { spawn "brightnessctl" "set" "5%+"; }
     XF86MonBrightnessDown { spawn "brightnessctl" "set" "5%-"; }
 }
+
+include "colors.kdl"
