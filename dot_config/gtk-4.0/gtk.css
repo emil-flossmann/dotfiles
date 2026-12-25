@@ -5,3 +5,4 @@
 @define-color card_bg_color #0E1014;
 @define-color accent_bg_color #5EF1FF;
 @define-color accent_color #5EF1FF;
+@import "colors.css";
