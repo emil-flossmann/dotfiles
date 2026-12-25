@@ -1,13 +1,19 @@
-{{- if not .is_desktop }}
-.config/niri/
-.config/waybar/
-.config/swaync/
-.config/fuzzel/
-.config/hypr/
-.config/kitty/
-.config/gtk-4.0/
-.config/environment.d/
-.config/brave-flags.conf
-.config/xdg-desktop-portal/
-.vscode/
-{{- end }}
+# Private Schlüssel & Zugangsdaten
+.ssh/id_*
+.ssh/authorized_keys
+.ssh/known_hosts
+.gnupg/**
+
+# Shell-Verläufe & temporäre Dateien
+.zsh_history
+.bash_history
+.lesshst
+*.tmp
+*.bak
+*.log
+
+# Caches & generierte Dateien
+.cache/**
+.config/**/Cache/**
+.config/**/cache/**
+.config/**/GPUCache/**
