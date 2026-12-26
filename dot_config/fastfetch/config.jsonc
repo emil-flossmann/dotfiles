@@ -1,76 +1,204 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
   "logo": {
-    "type": "kitty-direct",
-    "source": "/home/s0l/.config/fastfetch/avatar.png",
-    "width": 22,
-    "height": 11,
+    "type": "file",
+    "source": "~/.config/fastfetch/gargantua.txt",
+    "color": {
+      "1": "38;2;255;245;224", // Weißglühender Photonenring
+      "2": "38;2;255;184;77",  // Helles Plasma-Gold
+      "3": "38;2;232;108;42",  // Relativistisches Orange
+      "4": "38;2;156;46;38",   // Dunkelrot (Doppler-Shift)
+      "5": "38;2;92;106;152",  // Hintergrundsterne
+      "6": "38;2;32;38;58"     // Gravitationslinse / Rand
+    },
     "padding": {
-      "top": 1,
-      "left": 2,
+      "top": 5,
+      "left": 1,
       "right": 3
     }
   },
+
   "display": {
-    "separator": "  "
+    "separator": "  ",
+    "key": {
+      "width": 12
+    },
+    "color": {
+      "keys": "38;2;255;184;77",
+      "title": "38;2;255;245;224"
+    }
   },
+
   "modules": [
     {
-      "type": "custom",
-      "format": "┌───────── Hardware ─────────┐"
+      "type": "title",
+      "color": {
+        "user": "38;2;255;245;224",
+        "at": "38;2;92;106;152",
+        "host": "38;2;255;184;77"
+      }
     },
     {
-      "type": "cpu",
-      "key": "│ ",
-      "keyColor": "blue"
-    },
-    {
-      "type": "gpu",
-      "key": "│ 󰢮",
-      "keyColor": "blue"
-    },
-    {
-      "type": "memory",
-      "key": "│ ",
-      "keyColor": "blue"
-    },
-    {
-      "type": "custom",
-      "format": "└────────────────────────────┘"
-    },
-    "break",
-    {
-      "type": "custom",
-      "format": "┌───────── Software ─────────┐"
+      "type": "separator",
+      "string": "─",
+      "outputColor": "38;2;92;106;152"
     },
     {
       "type": "os",
-      "key": "│ ",
-      "keyColor": "cyan"
+      "key": "󰣇 OS",
+      "keyColor": "38;2;255;184;77",
+      "format": "{3} ({12})"
+    },
+    {
+      "type": "host",
+      "key": "󰌢 Host",
+      "keyColor": "38;2;255;184;77"
+    },
+    {
+      "type": "board",
+      "key": "󰚗 Board",
+      "keyColor": "38;2;255;184;77"
+    },
+    {
+      "type": "bios",
+      "key": "󰘚 BIOS",
+      "keyColor": "38;2;255;184;77"
     },
     {
       "type": "kernel",
-      "key": "│ ",
-      "keyColor": "cyan"
+      "key": " Kernel",
+      "keyColor": "38;2;255;184;77",
+      "format": "{2}"
     },
     {
-      "type": "wm",
-      "key": "│ ",
-      "keyColor": "cyan"
+      "type": "uptime",
+      "key": "󰅐 Uptime",
+      "keyColor": "38;2;255;184;77"
     },
     {
-      "type": "terminal",
-      "key": "│ ",
-      "keyColor": "cyan"
+      "type": "packages",
+      "key": "󰏖 Pkgs",
+      "keyColor": "38;2;232;108;42"
     },
     {
       "type": "shell",
-      "key": "│ ",
-      "keyColor": "cyan"
+      "key": " Shell",
+      "keyColor": "38;2;232;108;42",
+      "format": "{1} {4}"
     },
     {
-      "type": "custom",
-      "format": "└────────────────────────────┘"
+      "type": "wm",
+      "key": " WM",
+      "keyColor": "38;2;232;108;42",
+      "format": "{2}"
+    },
+    {
+      "type": "theme",
+      "key": "󰉼 Theme",
+      "keyColor": "38;2;232;108;42"
+    },
+    {
+      "type": "icons",
+      "key": "󰀻 Icons",
+      "keyColor": "38;2;232;108;42"
+    },
+    {
+      "type": "cursor",
+      "key": "󰇀 Cursor",
+      "keyColor": "38;2;232;108;42"
+    },
+    {
+      "type": "terminal",
+      "key": " Term",
+      "keyColor": "38;2;232;108;42",
+      "format": "{5}"
+    },
+    {
+      "type": "terminalfont",
+      "key": " Font",
+      "keyColor": "38;2;232;108;42",
+      "format": "{2}"
+    },
+    {
+      "type": "display",
+      "key": "󰍹 Display",
+      "keyColor": "38;2;156;46;38",
+      "format": "{1}x{2} @ {3} Hz"
+    },
+    {
+      "type": "cpu",
+      "key": " CPU",
+      "keyColor": "38;2;156;46;38",
+      "format": "{1} ({3})"
+    },
+    {
+      "type": "cpuusage",
+      "key": "󰓅 CPU Load",
+      "keyColor": "38;2;156;46;38"
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮 GPU",
+      "keyColor": "38;2;156;46;38",
+      "format": "{2}"
+    },
+    {
+      "type": "memory",
+      "key": " RAM",
+      "keyColor": "38;2;156;46;38",
+      "format": "{1} / {2} ({3})"
+    },
+    {
+      "type": "swap",
+      "key": "󰾴 Swap",
+      "keyColor": "38;2;156;46;38",
+      "format": "{1} / {2} ({3})"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊 Disk (/)",
+      "keyColor": "38;2;92;106;152",
+      "folders": "/",
+      "format": "{1} / {2} ({3}) - {9}"
+    },
+    {
+      "type": "battery",
+      "key": "󰁹 Battery",
+      "keyColor": "38;2;92;106;152",
+      "format": "{4} [{5}]"
+    },
+    {
+      "type": "poweradapter",
+      "key": "󰚥 Power",
+      "keyColor": "38;2;92;106;152"
+    },
+    {
+      "type": "wifi",
+      "key": "󰖩 Wi-Fi",
+      "keyColor": "38;2;92;106;152"
+    },
+    {
+      "type": "localip",
+      "key": "󰩟 Local IP",
+      "keyColor": "38;2;92;106;152",
+      "compact": true
+    },
+    {
+      "type": "dns",
+      "key": "󰇖 DNS",
+      "keyColor": "38;2;92;106;152"
+    },
+    {
+      "type": "locale",
+      "key": " Locale",
+      "keyColor": "38;2;92;106;152"
+    },
+    "break",
+    {
+      "type": "colors",
+      "paddingLeft": 1,
+      "symbol": "circle"
     }
   ]
 }
