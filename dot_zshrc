@@ -63,3 +63,9 @@ export EDITOR="nvim"
 export VISUAL="code"
 export LIBVIRT_DEFAULT_URI="qemu:///system"
 export PATH="$HOME/.local/bin:$PATH"
+
+# Fastfetch Alias & Auto-Start nur in lokalen interaktiven Kitty-Sessions
+alias ff='fastfetch'
+if [[ -o interactive ]] && [[ -z "$SSH_CONNECTION" ]] && [[ "$TERM" == "xterm-kitty" ]] && [[ "$SHLVL" -eq 1 ]]; then
+    fastfetch
+fi
