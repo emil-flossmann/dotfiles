@@ -33,6 +33,7 @@ output_path = "~/.config/yazi/theme.toml"
 [templates.neovim]
 input_path = "~/.config/matugen/templates/neovim-colors.lua"
 output_path = "~/.config/nvim/colors/matugen.lua"
+post_hook = "pkill -USR1 nvim || true"
 
 [templates.hyprquickpaper]
 input_path = "~/.config/matugen/templates/hyprquickpaper-colors.json"
