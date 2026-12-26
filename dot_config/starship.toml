@@ -1,56 +1,48 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = """
-$username\
-$hostname\
-$directory\
-$git_branch\
-$git_status\
-$cmd_duration\
-$line_break\
-$character"""
+format = "$username$hostname$directory$git_branch$git_status$cmd_duration$character"
 
 palette = "blood_maelstrom"
 
 [palettes.blood_maelstrom]
-rose   = "#ffe2da"
-crimson = "#ff4c60"
-carmine = "#b2203e"
+rose     = "#ffe2da"
+crimson  = "#ff4c60"
+carmine  = "#b2203e"
 bordeaux = "#5c1834"
-slate  = "#585276"
+slate    = "#585276"
 
 [username]
-show_always = true
+show_always = false
 style_user = "bold rose"
 style_root = "bold crimson"
-format = "[$user]($style) "
+format = "[$user]($style)@"
 
 [hostname]
-ssh_only = false
+ssh_only = true
 style = "bold crimson"
-format = "[on](slate) [$ssh_symbol$hostname]($style) "
+format = "[$hostname]($style) "
 
 [directory]
-style = "bold carmine"
+style = "bold crimson"
 truncation_length = 3
 truncation_symbol = "…/"
-format = "[in](slate) [$path]($style)[$read_only]($read_only_style) "
+format = "[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
 symbol = " "
-style = "bold crimson"
-format = "[via](slate) [$symbol$branch]($style) "
+style = "bold rose"
+format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "rose"
+style = "carmine"
 format = '([\[$all_status$ahead_behind\]]($style) )'
 
 [cmd_duration]
 min_time = 2000
 style = "slate"
-format = "[took $duration]($style) "
+format = "[$duration]($style) "
 
 [character]
-success_symbol = "[✦ ❯](bold crimson)"
-error_symbol = "[✦ ❯](bold bordeaux)"
-vimcmd_symbol = "[✦ ❮](bold rose)"
+success_symbol = "[❯](bold crimson)"
+error_symbol = "[❯](bold bordeaux)"
+vimcmd_symbol = "[❮](bold rose)"
