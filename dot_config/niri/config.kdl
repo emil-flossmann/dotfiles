@@ -22,7 +22,7 @@ output "HDMI-A-1" {
 }
 
 layout {
-    gaps 10
+    gaps 8
     center-focused-column "never"
     preset-column-widths {
         proportion 0.33333
@@ -32,7 +32,7 @@ layout {
     default-column-width { proportion 0.5; }
 
     focus-ring {
-        width 2
+        width 1
         active-color "#5EF1FF"
         inactive-color "#242830"
     }
@@ -116,6 +116,10 @@ window-rule {
 }
 
 binds {
+    Mod+Shift+I { spawn "sh" "-c" "if pgrep -x hypridle >/dev/null; then pkill -x hypridle && notify-send 'Keep Awake' 'Bildschirm-Timeout AUS'; else hypridle & notify-send 'Keep Awake' 'Bildschirm-Timeout AN'; fi"; }
+
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "-d" "tpacpi::kbd_backlight" "set" "+1"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-d" "tpacpi::kbd_backlight" "set" "1-"; }
     Mod+Return { spawn "kitty"; }
     Mod+Space  { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
     Mod+D      { spawn "fuzzel"; }
