@@ -69,3 +69,20 @@ alias ff='fastfetch'
 if [[ -o interactive ]] && [[ -z "$SSH_CONNECTION" ]] && [[ "$TERM" == "xterm-kitty" ]] && [[ "$SHLVL" -eq 1 ]]; then
     fastfetch
 fi
+
+# === TERMINAL OVERHAUL ===
+# Moderne CLI-Aliases
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --icons --group-directories-first --git'
+alias lt='eza --tree --level=2 --icons'
+alias cat='bat --style=plain'
+alias grep='rg'
+
+# Zoxide (smartes cd via 'z <ordner>') & FZF (Ctrl+R Fuzzy-History)
+eval "$(zoxide init zsh)"
+source <(fzf --zsh)
+
+# Zsh Autosuggestions & Syntax Highlighting (Highlighting immer zuletzt!)
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#585276'
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

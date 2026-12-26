@@ -10,39 +10,39 @@ $cmd_duration\
 $line_break\
 $character"""
 
-palette = "gargantua"
+palette = "blood_maelstrom"
 
-[palettes.gargantua]
-photon = "#fff5e0"
-gold   = "#ffb84d"
-orange = "#e86c2a"
-red    = "#9c2e26"
-slate  = "#5c6a98"
+[palettes.blood_maelstrom]
+rose   = "#ffe2da"
+crimson = "#ff4c60"
+carmine = "#b2203e"
+bordeaux = "#5c1834"
+slate  = "#585276"
 
 [username]
 show_always = true
-style_user = "bold photon"
-style_root = "bold red"
+style_user = "bold rose"
+style_root = "bold crimson"
 format = "[$user]($style) "
 
 [hostname]
 ssh_only = false
-style = "bold gold"
+style = "bold crimson"
 format = "[on](slate) [$ssh_symbol$hostname]($style) "
 
 [directory]
-style = "bold orange"
+style = "bold carmine"
 truncation_length = 3
 truncation_symbol = "…/"
 format = "[in](slate) [$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
 symbol = " "
-style = "bold gold"
+style = "bold crimson"
 format = "[via](slate) [$symbol$branch]($style) "
 
 [git_status]
-style = "orange"
+style = "rose"
 format = '([\[$all_status$ahead_behind\]]($style) )'
 
 [cmd_duration]
@@ -51,6 +51,6 @@ style = "slate"
 format = "[took $duration]($style) "
 
 [character]
-success_symbol = "[✦ ❯](bold gold)"
-error_symbol = "[✦ ❯](bold red)"
-vimcmd_symbol = "[✦ ❮](bold orange)"
+success_symbol = "[✦ ❯](bold crimson)"
+error_symbol = "[✦ ❯](bold bordeaux)"
+vimcmd_symbol = "[✦ ❮](bold rose)"
