@@ -86,3 +86,12 @@ source <(fzf --zsh)
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#585276'
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# === FZF BLOOD MAELSTROM ===
+export FZF_DEFAULT_OPTS=" \
+  --height=45% --layout=reverse --border=rounded \
+  --prompt='✦ ❯ ' --pointer='▶' --marker='✓' \
+  --color=bg+:#1a141d,bg:-1,spinner:#ff4c60,hl:#ff4c60 \
+  --color=fg:#ffe2da,header:#b2203e,info:#585276,pointer:#ff4c60 \
+  --color=marker:#ff4c60,fg+:#ffe2da,prompt:#ff4c60,hl+:#ff4c60 \
+  --color=border:#585276,gutter:-1"
