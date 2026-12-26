@@ -1,21 +1,56 @@
-add_newline = false
-command_timeout = 500
+"$schema" = 'https://starship.rs/config-schema.json'
 
-[character]
-success_symbol = "[❯](bold #5EFF6C)"
-error_symbol = "[❯](bold #FF6E5E)"
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = "gargantua"
+
+[palettes.gargantua]
+photon = "#fff5e0"
+gold   = "#ffb84d"
+orange = "#e86c2a"
+red    = "#9c2e26"
+slate  = "#5c6a98"
+
+[username]
+show_always = true
+style_user = "bold photon"
+style_root = "bold red"
+format = "[$user]($style) "
+
+[hostname]
+ssh_only = false
+style = "bold gold"
+format = "[on](slate) [$ssh_symbol$hostname]($style) "
 
 [directory]
-style = "bold #5EF1FF"
+style = "bold orange"
 truncation_length = 3
-truncate_to_repo = true
+truncation_symbol = "…/"
+format = "[in](slate) [$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
-style = "bold #BD5EFF"
+symbol = " "
+style = "bold gold"
+format = "[via](slate) [$symbol$branch]($style) "
 
 [git_status]
-style = "bold #F1FF5E"
+style = "orange"
+format = '([\[$all_status$ahead_behind\]]($style) )'
 
 [cmd_duration]
 min_time = 2000
-style = "bold #FF6E5E"
+style = "slate"
+format = "[took $duration]($style) "
+
+[character]
+success_symbol = "[✦ ❯](bold gold)"
+error_symbol = "[✦ ❯](bold red)"
+vimcmd_symbol = "[✦ ❮](bold orange)"
