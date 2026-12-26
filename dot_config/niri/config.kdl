@@ -197,3 +197,11 @@ window-rule {
     match app-id=r#"^(pavucontrol|pwvucontrol|blueman-manager|nm-connection-editor)$"#
     open-floating true
 }
+
+// Blur hinter der Noctalia-Bar deaktivieren
+layer-rule {
+    match namespace="^noctalia-(background|bar)"
+    background-effect {
+        blur false
+    }
+}
