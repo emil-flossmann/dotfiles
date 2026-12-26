@@ -10,7 +10,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key><string>#ffe2da</string>
-        <key>background</key><string>#0d0a10</string>
+        <key>background</key><string>#050507</string>
         <key>selection</key><string>#5c1834</string>
         <key>lineHighlight</key><string>#1a141d</string>
       </dict>
