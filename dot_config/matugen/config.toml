@@ -25,3 +25,11 @@ output_path = "~/.config/fuzzel/fuzzel.ini"
 [templates.btop]
 input_path = "~/.config/matugen/templates/btop.theme"
 output_path = "~/.config/btop/themes/matugen.theme"
+
+[templates.yazi]
+input_path = "~/.config/matugen/templates/yazi-theme.toml"
+output_path = "~/.config/yazi/theme.toml"
+
+[templates.neovim]
+input_path = "~/.config/matugen/templates/neovim-colors.lua"
+output_path = "~/.config/nvim/colors/matugen.lua"
