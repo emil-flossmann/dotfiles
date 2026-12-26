@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+DEV=$(brightnessctl -l -c leds | grep -oE "[^']*kbd_backlight" | head -n 1)
+[ -z "$DEV" ] && exit 1
+
+CUR=$(brightnessctl -d "$DEV" g)
+MAX=$(brightnessctl -d "$DEV" m)
+
+NEXT=$(( (CUR + 1) % (MAX + 1) ))
+brightnessctl -d "$DEV" s "$NEXT" >/dev/null
